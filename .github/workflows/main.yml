@@ -73,7 +73,7 @@ jobs:
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: make debug
+      - run: xcodebuild -project proj/AquaSKK.xcodeproj -configuration Debug MACOSX_DEPLOYMENT_TARGET=10.13 build
         working-directory: platform/mac
   test:
     needs: docs_change
@@ -89,5 +89,5 @@ jobs:
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: make release
+      - run: xcodebuild -project proj/AquaSKK.xcodeproj -configuration Release MACOSX_DEPLOYMENT_TARGET=10.13 build
         working-directory: platform/mac
